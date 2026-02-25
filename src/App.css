@@ -114,6 +114,51 @@
   letter-spacing: 0.5px;
 }
 
+.app-shell {
+  min-height: 100vh;
+}
+
+.back-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s;
+}
+
+.back-link:hover {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.2rem;
+}
+
+@media (prefers-color-scheme: light) {
+  .back-link {
+    color: rgba(0, 0, 0, 0.6);
+    background: rgba(255, 255, 255, 0.8);
+  }
+  .back-link:hover {
+    color: #000;
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
 @media (prefers-color-scheme: light) {
   .gallery-header {
     text-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);

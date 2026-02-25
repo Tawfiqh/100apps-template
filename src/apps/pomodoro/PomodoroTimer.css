@@ -1,0 +1,155 @@
+.pomodoro {
+  min-height: 100vh;
+  background: #0a0e27;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 2rem;
+  user-select: none;
+}
+
+.pomodoro__title {
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  opacity: 0.7;
+}
+
+.pomodoro__modes {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.pomodoro__mode-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pomodoro__mode-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.pomodoro__mode-btn--active {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(255, 107, 107, 0.35);
+}
+
+.pomodoro__timer-wrap {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin-bottom: 3rem;
+}
+
+.pomodoro__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.pomodoro__ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 6;
+}
+
+.pomodoro__ring-fg {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.pomodoro__time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomodoro__digits {
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.pomodoro__label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+  margin-top: 0.5rem;
+}
+
+.pomodoro__controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.pomodoro__btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.pomodoro__btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.pomodoro__btn--primary {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  border: none;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 24px rgba(255, 107, 107, 0.35);
+}
+
+.pomodoro__btn--primary:hover {
+  box-shadow: 0 6px 30px rgba(255, 107, 107, 0.5);
+  transform: scale(1.05);
+}
+
+.pomodoro__stats {
+  text-align: center;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+.pomodoro__stats-count {
+  font-size: 2rem;
+  font-weight: 700;
+  opacity: 1;
+  color: #ff6b6b;
+  display: block;
+  margin-bottom: 0.25rem;
+}

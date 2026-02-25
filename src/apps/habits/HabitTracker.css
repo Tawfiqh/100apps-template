@@ -1,0 +1,277 @@
+.habits-app {
+  min-height: 100vh;
+  background: #1a1b2e;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  padding: 2rem;
+}
+
+.habits-app * {
+  box-sizing: border-box;
+}
+
+.habits-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.habits-header h1 {
+  font-size: 2.2rem;
+  margin: 0 0 0.25rem;
+  background: linear-gradient(135deg, #39d353, #26a641);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.habits-header p {
+  color: #8b8ba7;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Add habit form */
+.habits-add-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  align-items: center;
+}
+
+.habits-add-form input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.habits-add-form input:focus {
+  border-color: #39d353;
+}
+
+.habits-add-form input::placeholder {
+  color: #6b6b80;
+}
+
+.habits-emoji-input {
+  width: 60px !important;
+  flex: none !important;
+  text-align: center;
+  font-size: 1.3rem !important;
+}
+
+.habits-add-btn {
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #26a641, #39d353);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.habits-add-btn:hover {
+  transform: scale(1.05);
+}
+
+.habits-add-btn:active {
+  transform: scale(0.97);
+}
+
+/* Habit cards */
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.habits-empty {
+  text-align: center;
+  color: #6b6b80;
+  font-size: 1.1rem;
+  padding: 3rem 0;
+}
+
+.habit-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.habit-card:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+
+.habit-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.habit-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.07);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.habit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  color: #f0f0f0;
+}
+
+.habit-streak {
+  font-size: 0.82rem;
+  color: #8b8ba7;
+}
+
+.habit-streak span {
+  color: #39d353;
+  font-weight: 600;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.habit-toggle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: all 0.2s;
+  color: transparent;
+}
+
+.habit-toggle-btn.done {
+  background: linear-gradient(135deg, #26a641, #39d353);
+  border-color: #39d353;
+  color: #fff;
+}
+
+.habit-toggle-btn:hover {
+  border-color: #39d353;
+  transform: scale(1.1);
+}
+
+.habit-remove-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,80,80,0.1);
+  color: #ff5555;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  opacity: 0.5;
+}
+
+.habit-remove-btn:hover {
+  background: rgba(255,80,80,0.25);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Heatmap */
+.habit-heatmap {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.habit-heatmap-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.habit-heatmap-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #161b22;
+}
+
+.habit-heatmap-cell.level-1 {
+  background: #0e4429;
+}
+
+.habit-heatmap-cell.level-2 {
+  background: #006d32;
+}
+
+.habit-heatmap-cell.level-3 {
+  background: #26a641;
+}
+
+.habit-heatmap-cell.level-4 {
+  background: #39d353;
+}
+
+.habit-heatmap-cell.future {
+  background: rgba(255,255,255,0.02);
+}
+
+.habit-heatmap-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.habit-heatmap-label {
+  width: 24px;
+  height: 14px;
+  font-size: 0.6rem;
+  color: #6b6b80;
+  display: flex;
+  align-items: center;
+}
+
+.habit-heatmap-container {
+  display: flex;
+  align-items: flex-start;
+}

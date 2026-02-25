@@ -1,0 +1,490 @@
+.flashcards-app {
+  min-height: 100vh;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-family: 'Georgia', serif;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.flashcards-app * {
+  box-sizing: border-box;
+}
+
+.flashcards-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.flashcards-header h1 {
+  font-size: 2.2rem;
+  color: #b4befe;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: 0.02em;
+}
+
+.flashcards-header p {
+  color: #a6adc8;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.flashcards-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.flashcards-stat {
+  text-align: center;
+}
+
+.flashcards-stat .stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #b4befe;
+}
+
+.flashcards-stat .stat-label {
+  font-size: 0.8rem;
+  color: #a6adc8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Navigation */
+.flashcards-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-back {
+  background: none;
+  border: 1px solid #45475a;
+  color: #cdd6f4;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.btn-back:hover {
+  border-color: #b4befe;
+}
+
+/* Deck List */
+.deck-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.deck-card {
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.deck-card:hover {
+  border-color: #b4befe;
+  transform: translateY(-2px);
+}
+
+.deck-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #cdd6f4;
+  font-size: 1.2rem;
+}
+
+.deck-card .deck-info {
+  color: #a6adc8;
+  font-size: 0.85rem;
+}
+
+.deck-card .deck-due {
+  color: #b4befe;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.deck-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.deck-actions button {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #45475a;
+  border-radius: 6px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.deck-actions button:hover {
+  border-color: #b4befe;
+}
+
+.deck-actions .btn-study {
+  background: #b4befe;
+  color: #1e1e2e;
+  border-color: #b4befe;
+  font-weight: bold;
+}
+
+.deck-actions .btn-study:hover {
+  background: #c4ceff;
+}
+
+.deck-actions .btn-delete {
+  border-color: #f38ba8;
+  color: #f38ba8;
+}
+
+.deck-actions .btn-delete:hover {
+  background: #f38ba822;
+}
+
+/* Create Deck */
+.create-deck-form {
+  max-width: 900px;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.create-deck-form input {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  color: #cdd6f4;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.create-deck-form input::placeholder {
+  color: #6c7086;
+}
+
+.create-deck-form input:focus {
+  border-color: #b4befe;
+}
+
+.create-deck-form button {
+  padding: 0.65rem 1.5rem;
+  background: #b4befe;
+  color: #1e1e2e;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.create-deck-form button:hover {
+  background: #c4ceff;
+}
+
+/* Deck Detail / Card Editor */
+.deck-detail {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.deck-detail h2 {
+  color: #b4befe;
+  margin: 0 0 1.5rem 0;
+  font-size: 1.6rem;
+}
+
+.add-card-form {
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.add-card-form h4 {
+  margin: 0 0 0.75rem 0;
+  color: #a6adc8;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.add-card-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: #1e1e2e;
+  border: 1px solid #45475a;
+  border-radius: 6px;
+  color: #cdd6f4;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s;
+}
+
+.add-card-form textarea::placeholder {
+  color: #6c7086;
+}
+
+.add-card-form textarea:focus {
+  border-color: #b4befe;
+}
+
+.add-card-form button {
+  padding: 0.5rem 1.25rem;
+  background: #b4befe;
+  color: #1e1e2e;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-card-form button:hover {
+  background: #c4ceff;
+}
+
+/* Card list in deck detail */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-list-item {
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-list-item .card-texts {
+  flex: 1;
+}
+
+.card-list-item .card-front {
+  color: #cdd6f4;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-list-item .card-back-preview {
+  color: #6c7086;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.card-list-item .btn-remove-card {
+  background: none;
+  border: none;
+  color: #f38ba8;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0 0.25rem;
+  line-height: 1;
+}
+
+.card-list-item .btn-remove-card:hover {
+  color: #ff9bb8;
+}
+
+/* Study Mode */
+.study-view {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.study-view h2 {
+  color: #b4befe;
+  margin: 0 0 0.5rem 0;
+}
+
+.study-progress {
+  color: #a6adc8;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.study-complete {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.study-complete h2 {
+  color: #b4befe;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.study-complete p {
+  color: #a6adc8;
+  font-size: 1.1rem;
+}
+
+/* Flashcard 3D flip */
+.flashcard-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 480px;
+  height: 300px;
+  margin: 0 auto 2rem auto;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #313244;
+  border: 2px solid #45475a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.flashcard-face.flashcard-front {
+  z-index: 2;
+}
+
+.flashcard-face.flashcard-back {
+  transform: rotateY(180deg);
+  border-color: #b4befe;
+}
+
+.flashcard-face .face-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6c7086;
+  position: absolute;
+  top: 1rem;
+}
+
+.flashcard-face .face-text {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #cdd6f4;
+  text-align: center;
+  word-break: break-word;
+}
+
+.flip-hint {
+  color: #6c7086;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Difficulty Buttons */
+.difficulty-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.difficulty-buttons button {
+  padding: 0.6rem 1.5rem;
+  border: 2px solid;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.difficulty-buttons button:active {
+  transform: scale(0.96);
+}
+
+.btn-again {
+  border-color: #f38ba8;
+  color: #f38ba8;
+}
+.btn-again:hover {
+  background: #f38ba822;
+}
+
+.btn-hard {
+  border-color: #fab387;
+  color: #fab387;
+}
+.btn-hard:hover {
+  background: #fab38722;
+}
+
+.btn-good {
+  border-color: #a6e3a1;
+  color: #a6e3a1;
+}
+.btn-good:hover {
+  background: #a6e3a122;
+}
+
+.btn-easy {
+  border-color: #89b4fa;
+  color: #89b4fa;
+}
+.btn-easy:hover {
+  background: #89b4fa22;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 0;
+  color: #6c7086;
+  font-size: 1.05rem;
+}

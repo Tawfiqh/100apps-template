@@ -1,0 +1,326 @@
+.cp-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.cp-strip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: flex 0.3s ease;
+  user-select: none;
+}
+
+.cp-strip:hover {
+  flex: 1.15;
+}
+
+.cp-strip-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5), 0 0 2px rgba(0,0,0,0.3);
+}
+
+.cp-hex {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cp-lock-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.cp-lock-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.cp-copy-hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+/* Floating controls */
+.cp-controls {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+
+.cp-btn {
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.cp-btn:hover {
+  background: rgba(0,0,0,0.75);
+}
+
+.cp-btn.active {
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.cp-mode-select {
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.cp-mode-select:hover {
+  background-color: rgba(0,0,0,0.75);
+}
+
+/* Toast */
+.cp-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  animation: cp-toast-in 0.3s ease, cp-toast-out 0.3s ease 1.2s forwards;
+  pointer-events: none;
+}
+
+@keyframes cp-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes cp-toast-out {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+/* Export overlay */
+.cp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  backdrop-filter: blur(4px);
+}
+
+.cp-export-panel {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  border-radius: 16px;
+  padding: 28px;
+  width: 520px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.cp-export-panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.cp-export-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.cp-export-tab {
+  background: rgba(255,255,255,0.08);
+  color: #aaa;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.cp-export-tab.active {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+.cp-export-code {
+  background: #0d0d1a;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #c8d6e5;
+  margin-bottom: 16px;
+}
+
+.cp-export-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cp-export-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.cp-export-btn.primary {
+  background: #6c5ce7;
+  color: #fff;
+}
+
+.cp-export-btn.primary:hover {
+  background: #7d6ff0;
+}
+
+.cp-export-btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+}
+
+.cp-export-btn.secondary:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* Saved palettes */
+.cp-saved-panel {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  border-radius: 16px;
+  padding: 28px;
+  width: 480px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.cp-saved-panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.cp-saved-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.cp-saved-item:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.cp-saved-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.cp-saved-label {
+  font-size: 0.8rem;
+  color: #999;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cp-saved-delete {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.cp-saved-delete:hover {
+  color: #e74c3c;
+  background: rgba(231,76,60,0.1);
+}
+
+.cp-saved-empty {
+  color: #666;
+  text-align: center;
+  padding: 24px;
+  font-size: 0.9rem;
+}
+
+/* Spacebar hint */
+.cp-hint {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  z-index: 50;
+  pointer-events: none;
+}
